@@ -1,0 +1,41 @@
+.app {min-height:100dvh}
+.sidebar {position:fixed;inset:0 auto 0 0;width:var(--sidebar-width);background:var(--sidebar);border-right:1px solid var(--border);z-index:20}
+.sidebar-inner {height:100%;display:flex;flex-direction:column;padding:var(--s5) var(--s3) var(--s3);overflow:auto;gap:var(--s6)}
+.brand-button {border:0;background:none;text-align:left;padding:var(--s1) var(--s2)}
+.brand {display:flex;align-items:center;gap:var(--s3);font-size:20px;font-weight:700;letter-spacing:-.05em;white-space:nowrap;line-height:1.1}
+.brand-mark {width:32px;height:32px;border-radius:var(--r3);background:#087c50;display:flex;gap:3px;align-items:flex-end;justify-content:center;padding:8px;flex:none}
+.brand-mark span {width:4px;background:#fff;border-radius:1px;height:8px}
+.brand-mark span:nth-child(2){height:13px}.brand-mark span:nth-child(3){height:17px}
+.brand-sub {display:block;font-size:9px;font-weight:650;letter-spacing:.15em;color:var(--muted);margin-top:3px}
+.workspace-label {display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s2);border:1px solid var(--border);border-radius:var(--r3);background:var(--surface)}
+.workspace-icon {display:grid;place-items:center;background:var(--soft);width:32px;height:32px;border-radius:var(--r2);color:var(--muted);flex:none}
+.workspace-label strong,.account strong {display:block;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.workspace-label small,.account small {display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.sidebar nav {display:grid;gap:var(--s5)}
+.nav-group {display:grid;gap:var(--s1)}
+.nav-label {font-size:11px;font-weight:600;color:var(--subtle);padding:0 var(--s3) var(--s1)}
+.nav-group button,.logout {display:flex;align-items:center;gap:var(--s3);width:100%;min-height:40px;text-align:left;padding:var(--s2) var(--s3);border:0;background:transparent;color:var(--muted);border-radius:var(--r2);font-size:13px;font-weight:500}
+.nav-group button:hover,.logout:hover {background:var(--soft);color:var(--text)}
+.nav-group button.active {background:color-mix(in srgb,var(--primary) 10%,var(--surface));color:var(--primary);font-weight:650}
+.nav-group button.active:before {content:'';width:3px;height:20px;background:var(--primary);border-radius:2px;position:absolute;margin-left:-12px}
+.side-bottom {margin-top:auto;border-top:1px solid var(--border);padding-top:var(--s3);display:grid;gap:var(--s2)}
+.account {display:flex;align-items:center;gap:var(--s3);padding:var(--s2)}
+.avatar {width:36px;height:36px;display:grid;place-items:center;border-radius:var(--r3);background:var(--soft);color:var(--text);font-weight:650;font-size:12px;flex:none}
+.workspace {margin-left:var(--sidebar-width);min-width:0;min-height:100dvh}
+.topbar {height:var(--header-height);display:flex;align-items:center;gap:var(--s3);padding:0 var(--s8);background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.breadcrumb {display:flex;align-items:center;gap:var(--s2);font-size:12px;color:var(--muted);min-width:0;flex-wrap:wrap}
+.breadcrumb button {border:0;background:none;color:var(--muted);padding:var(--s1) 0}
+.breadcrumb button:hover {color:var(--primary);text-decoration:underline}
+.breadcrumb [aria-current] {font-weight:600;color:var(--text);overflow-wrap:anywhere}
+.top-right {margin-left:auto;display:flex;align-items:center;gap:var(--s3);flex-shrink:0}
+.connection {display:flex;align-items:center;gap:var(--s2);color:var(--muted);font-size:12px;white-space:nowrap}
+.connection i {width:7px;height:7px;border-radius:var(--round);background:var(--positive)}
+.connection.demo i {background:var(--warning)}
+.content {max-width:1640px;margin:auto;padding:var(--s8);display:grid;gap:var(--s6);min-width:0}
+.content > * {min-width:0}
+.page-head {display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4)}
+.page-head p {margin-top:var(--s2);max-width:660px}
+.page-head .actions {padding-top:var(--s1)}
+.topbar .mobile-toggle,.mobile-drawer {display:none}
+.footnote {display:flex;gap:var(--s2);align-items:flex-start;color:var(--muted);font-size:12px;padding-bottom:var(--s4)}
+.footnote svg {margin-top:2px}

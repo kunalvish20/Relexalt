@@ -1,0 +1,15 @@
+*, *::before, *::after {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--text);min-width:0;-webkit-font-smoothing:antialiased}
+button,input,select,textarea {font:inherit;color:inherit}
+button {cursor:pointer;transition:background-color var(--duration) var(--ease),color var(--duration) var(--ease),border-color var(--duration) var(--ease)}
+button:disabled {cursor:not-allowed;opacity:.55}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+h1,h2,h3,p,dl,dd {margin:0}
+h1 {font-size:clamp(24px,2.4vw,32px);font-weight:650;line-height:1.2;letter-spacing:-.045em}
+h2 {font-size:16px;font-weight:650;line-height:1.35;letter-spacing:-.018em}
+h3 {font-size:14px;font-weight:650}
+small {font-size:12px}
+svg {flex-shrink:0;vertical-align:middle}
+.muted {color:var(--muted)}
+.skip-link {position:fixed;z-index:100;top:var(--s2);left:var(--s2);transform:translateY(-160%);padding:var(--s3);background:var(--surface);color:var(--text)}
+.skip-link:focus {transform:none}
