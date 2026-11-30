@@ -1,10 +1,10 @@
 import {createClient} from '@supabase/supabase-js';
-import {normalizeLogin,canAdd,summarize} from './finance.js';
+import {normalizeLogin,loginDomain,canAdd,summarize} from './finance.js';
 const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_ANON_KEY;
 export const demo=import.meta.env.DEV && (import.meta.env.VITE_DEMO_MODE==='true'||(!url&&!key&&import.meta.env.VITE_DEMO_MODE!=='false'));
 const client=!demo&&url&&key?createClient(url,key):null;
 const need=()=>{if(!client)throw Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.');return client;};
-const domain=import.meta.env.VITE_LOGIN_DOMAIN||'paydesk.example';
+const domain=loginDomain(import.meta.env.VITE_LOGIN_DOMAIN);
 const ids={principal:'00000000-0000-4000-8000-000000000001',teacher:'00000000-0000-4000-8000-000000000002',student:'00000000-0000-4000-8000-000000000003'};
 const branchId='00000000-0000-4000-8000-000000000010';
 const profiles=Object.entries(ids).map(([role,id])=>({id,role,display_name:role[0].toUpperCase()+role.slice(1),branch_id:role==='principal'?null:branchId}));
