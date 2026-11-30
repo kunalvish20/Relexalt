@@ -8,7 +8,9 @@
   --focus: #1769c4; --shadow-dialog: 0 16px 48px #15202c26;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px;
   --r1: 4px; --r2: 6px; --r3: 8px; --r4: 12px; --round: 50%;
-  --sidebar-width: 244px; --header-height: 64px; --duration: 160ms; --ease: ease-out;
+  --sidebar-width: 244px; --header-height: 64px;
+  --duration-fast: 140ms; --duration: 220ms; --duration-slow: 360ms;
+  --ease: cubic-bezier(.22, 1, .36, 1); --ease-standard: cubic-bezier(.4, 0, .2, 1);
   color-scheme: light;
 }
 :root[data-theme='dark'] {

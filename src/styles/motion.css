@@ -1,0 +1,120 @@
+/* Motion is brief and tied to a user action or a change in content. */
+body,
+.sidebar,
+.topbar,
+.panel,
+.workspace-label,
+.metric,
+.login-main,
+.login-layout,
+.login-form,
+.pagination,
+.detail-hero {
+  transition: background-color var(--duration) var(--ease-standard),
+    border-color var(--duration) var(--ease-standard),
+    color var(--duration) var(--ease-standard);
+}
+
+.content {animation: page-enter 320ms var(--ease) both}
+@keyframes page-enter {
+  from {opacity:.55;transform:translateY(10px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.primary,.secondary,.danger,.icon-btn,
+.nav-group button,.logout,.brand-button,
+.theme-option,.colors button,.ref,.breadcrumb button {
+  transition: background-color var(--duration) var(--ease-standard),
+    color var(--duration) var(--ease-standard),
+    border-color var(--duration) var(--ease-standard),
+    box-shadow var(--duration) var(--ease-standard),
+    transform var(--duration) var(--ease);
+}
+.primary:active:not(:disabled),.secondary:active:not(:disabled),.danger:active:not(:disabled),
+.icon-btn:active:not(:disabled),.nav-group button:active:not(:disabled),
+.theme-option:active,.colors button:active {transform:scale(.97)}
+.nav-group button.active {box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 12%,transparent)}
+.nav-group button.active:before {transition:height var(--duration) var(--ease),background-color var(--duration) var(--ease-standard)}
+
+input,select,textarea {
+  transition: border-color var(--duration) var(--ease-standard),
+    background-color var(--duration) var(--ease-standard),
+    box-shadow var(--duration) var(--ease-standard),
+    color var(--duration) var(--ease-standard);
+}
+label {transition:color var(--duration) var(--ease-standard)}
+label:focus-within {color:var(--primary)}
+input:focus-visible,select:focus-visible,textarea:focus-visible {
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--focus) 14%,transparent);
+}
+
+td,.status,.kind,.empty-icon,.theme-preview,.colors button span {
+  transition: background-color var(--duration) var(--ease-standard),
+    border-color var(--duration) var(--ease-standard),
+    color var(--duration) var(--ease-standard),
+    transform var(--duration) var(--ease);
+}
+.bar-track span {transition:width 540ms var(--ease),background-color var(--duration) var(--ease-standard)}
+.metric {transition:background-color var(--duration) var(--ease-standard),border-color var(--duration) var(--ease-standard),transform var(--duration) var(--ease),box-shadow var(--duration) var(--ease-standard)}
+.theme-option.chosen,.colors button.chosen {box-shadow:0 4px 14px color-mix(in srgb,var(--primary) 12%,transparent)}
+
+.modal[open] {animation:modal-enter 280ms var(--ease) both}
+.modal::backdrop,.mobile-drawer::backdrop {animation:backdrop-enter 280ms var(--ease-standard) both}
+@keyframes modal-enter {
+  from {opacity:0;transform:translateY(16px) scale(.985)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes backdrop-enter {from {opacity:0}to {opacity:1}}
+.mobile-drawer[open] {animation:drawer-enter 280ms var(--ease) both}
+.mobile-drawer.closing[open] {animation:drawer-exit 220ms var(--ease-standard) both}
+.mobile-drawer.closing::backdrop {animation:backdrop-exit 220ms var(--ease-standard) both}
+@keyframes drawer-enter {from {opacity:.7;transform:translateX(-28px)}to {opacity:1;transform:translateX(0)}}
+@keyframes drawer-exit {to {opacity:.5;transform:translateX(-100%)}}
+@keyframes backdrop-exit {to {opacity:0}}
+.toast {animation:toast-enter 300ms var(--ease) both}
+@keyframes toast-enter {from {opacity:0;transform:translateY(12px) scale(.98)}to {opacity:1;transform:translateY(0) scale(1)}}
+
+.login-brand .brand,.login-story,.login-bottom {animation:page-enter 480ms var(--ease) both}
+.login-story {animation-delay:70ms}
+.login-form > * {animation:page-enter 400ms var(--ease) both}
+.login-form > :nth-child(2) {animation-delay:45ms}
+.login-form > :nth-child(3) {animation-delay:90ms}
+.login-form > :nth-child(4) {animation-delay:130ms}
+.login-form > :nth-child(n+5) {animation-delay:160ms}
+.startup .brand {animation:page-enter 420ms var(--ease) both}
+
+.skeleton-row i,.metric-skeleton {
+  background:linear-gradient(100deg,var(--soft) 15%,var(--border) 50%,var(--soft) 85%);
+  background-size:220% 100%;
+  animation:shimmer 1.6s ease-in-out infinite;
+}
+@keyframes shimmer {from {background-position:100% 0}to {background-position:-100% 0}}
+
+@media (hover:hover) and (pointer:fine) {
+  .primary:hover:not(:disabled),.secondary:hover:not(:disabled),.danger:hover:not(:disabled) {transform:translateY(-2px);box-shadow:0 6px 16px #15202c1c}
+  .icon-btn:hover:not(:disabled) {transform:translateY(-1px)}
+  .nav-group button:hover,.logout:hover {transform:translateX(3px)}
+  .metric:hover {transform:translateY(-2px);box-shadow:0 6px 20px #15202c0d}
+  .theme-option:hover,.colors button:hover {transform:translateY(-2px);border-color:var(--primary)}
+  .ref:hover {transform:translateX(2px)}
+}
+
+@media (max-width:700px) {
+  .modal[open] {
+    position:fixed;inset:auto 0 0;width:100%;max-height:calc(100dvh - 12px);
+    margin:0;border-radius:18px 18px 0 0;border-bottom:0;
+    padding-bottom:env(safe-area-inset-bottom);
+    animation:sheet-enter 300ms var(--ease) both;
+  }
+  @keyframes sheet-enter {from {opacity:.75;transform:translateY(36px)}to {opacity:1;transform:translateY(0)}}
+  .modal footer {flex-wrap:wrap}
+  .modal footer button {flex:1}
+  .toast {left:var(--s3);right:var(--s3);bottom:calc(var(--s3) + env(safe-area-inset-bottom));max-width:none}
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .primary:hover,.secondary:hover,.danger:hover,.icon-btn:hover,
+  .nav-group button:hover,.logout:hover,.metric:hover,.theme-option:hover,
+  .colors button:hover,.ref:hover {transform:none!important}
+}

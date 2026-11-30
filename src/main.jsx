@@ -10,6 +10,7 @@ import './styles/base.css';
 import './styles/layout.css';
 import './styles/components.css';
 import './styles/responsive.css';
+import './styles/motion.css';
 function App() {
     const [user, U] = useState(null), [loading, L] = useState(true), [error, E] = useState('');
     useEffect(() => { const theme = getTheme(); applyTheme(theme.mode, theme.color); api.current().then(U).catch(e => E(e.message)).finally(() => L(false)); }, []);
