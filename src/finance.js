@@ -7,4 +7,4 @@ export const roles={principal:'Principal / Admin',teacher:'Teacher',student:'Stu
 export const normalizeLogin = s => s.trim().toLowerCase();
 export const loginDomain = value => {const domain=String(value||'paydesk.example').trim().toLowerCase();return /^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(domain)?domain:'paydesk.example';};
 export const canEdit = role => role==='principal';
-export const canAdd = (role,kind) => role==='principal'||(role==='teacher'&&kind==='payin');
+export const canAdd = (role,kind) => (role==='principal'||role==='teacher')&&['payin','payout'].includes(kind);

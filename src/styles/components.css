@@ -1,8 +1,10 @@
-.primary,.secondary {display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border:1px solid transparent;border-radius:var(--r2);padding:var(--s2) var(--s3);min-height:40px;font-size:13px;font-weight:600;line-height:1.4;white-space:normal;text-align:center}
+.primary,.secondary,.danger {display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border:1px solid transparent;border-radius:var(--r2);padding:var(--s2) var(--s3);min-height:40px;font-size:13px;font-weight:600;line-height:1.4;white-space:normal;text-align:center}
 .primary {background:var(--primary);color:var(--on-primary)}
 .primary:hover:not(:disabled) {background:color-mix(in srgb,var(--primary) 86%,var(--text))}
 .secondary {background:var(--surface);border-color:var(--input-border);color:var(--text)}
 .secondary:hover:not(:disabled) {background:var(--soft)}
+.danger {background:#b42318;color:#fff}
+.danger:hover:not(:disabled) {background:#912018}
 .icon-btn {display:inline-grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid transparent;background:none;color:var(--muted);border-radius:var(--r2);padding:0}
 .icon-btn:hover:not(:disabled) {background:var(--soft);color:var(--text);border-color:var(--border)}
 .actions {display:flex;align-items:center;gap:var(--s1);flex-wrap:wrap}
