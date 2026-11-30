@@ -13,24 +13,25 @@ npm run dev
 
 Open the URL Vite prints (typically http://localhost:5173). Without an environment file the development server uses a fictional local demo. Its localStorage/sessionStorage data is not secure and must never contain real payment details. Production builds do not enable demo mode.
 
-### Initial demo accounts
+### Three fixed username accounts
 
 | Role | Username | Password |
 |---|---|---|
-| Principal / Admin | princial (principal also accepted) | principal@123 |
-| Teacher | Teacher | Teacher@123 |
-| Student | Student | Student@123 |
+| Principal / Admin | Principal | `PRINCIPAL_PASSWORD` in `.env.local` |
+| Teacher | Teacher | `TEACHER_PASSWORD` in `.env.local` |
+| Student | Student | `STUDENT_PASSWORD` in `.env.local` |
 
-Usernames are case-insensitive; passwords are case-sensitive. These are publicly known test credentials, not safe production passwords. Do not share a single account among multiple people in a real deployment.
+Usernames are case-insensitive; passwords are case-sensitive. The sign-in screen asks only for username and password. Supabase Auth uses an internal, non-deliverable email alias for each username because its password API does not accept a bare username. No email is requested from the person signing in. Keep the initial passwords only in ignored `.env.local` during provisioning and change simple/shared passwords before storing real financial data. The optional fictional local demo (`VITE_DEMO_MODE=true` with `npm run dev`) uses `demo-principal`, `demo-teacher`, and `demo-student` instead.
 
 ## Connect Supabase for real persistence
 
-1. Create a **new** project at https://supabase.com/dashboard. In SQL Editor, create a new query and run the entire `supabase/schema.sql` once. This creates tables, indexes, row-level policies, authorized RPC functions, audit logs, Realtime publication, and Main Branch. The script is a single transaction; do not rerun on an existing initialized database.
-2. Copy `.env.example` to `.env` (PowerShell: `Copy-Item .env.example .env`; macOS/Linux: `cp .env.example .env`). In your Supabase project settings/API Keys, copy the project URL and legacy anon key (or browser-safe publishable key) into `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Set `VITE_DEMO_MODE=false`. The browser key is not a secret; RLS and RPC checks provide authorization.
-3. Temporarily set `SUPABASE_SERVICE_ROLE_KEY` to the server-only legacy service_role key. Never use a `VITE_` prefix for this key. Choose unique strong passwords in `PRINCIPAL_PASSWORD`, `TEACHER_PASSWORD`, `STUDENT_PASSWORD` for real use; keep the example passwords only for a disposable test project. Use a consistent `VITE_LOGIN_DOMAIN` for username-to-email mapping. For production choose a domain you control and configure a real account recovery process; the default `paydesk.example` is a placeholder, not an email service.
-4. Run `npm run setup:users` locally. The script creates the three Auth identities and matching database profiles, assigning Teacher and Student to Main Branch. Existing matching identities are not reset. If provisioning fails after Auth user creation, inspect the identity and profile manually rather than blindly reassigning permissions. Do not expose service-role secrets to the browser or hosting environment.
-5. Remove the service role key and all password variables from `.env` after provisioning. In Supabase Auth settings disable public sign-ups, use suitable rate limits and configure recovery. Restart `npm run dev`. Log in with your provisioned accounts. For production, use individually assigned user accounts and strong passwords; enable an MFA enforcement policy for privileged users before making the dashboard accessible to real financial data (not implemented here).
-6. Run `npm test` and `npm run build`. Deploy `dist/` to your static host or Vercel (Vite preset, output `dist`). Set only the VITE URL, anon/publishable key, login domain and demo=false on the host. No custom API server is necessary; database RPCs are the privileged backend.
+1. In Supabase SQL Editor, run the entire `supabase/schema.sql` **once if this is a new/empty database**. It creates tables, role policies, RPC functions, audit logs, and Main Branch. If those tables already exist, do not rerun it.
+2. Use `.env.local` for local setup. Copy `.env.example` if needed (PowerShell: `Copy-Item .env.example .env.local`). Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from this same Supabase project, and set `VITE_DEMO_MODE=false`. The project ID in the URL must match the project whose SQL Editor you used.
+3. Temporarily set `SUPABASE_SERVICE_ROLE_KEY` to the **server-only** legacy service_role key in `.env.local`. Keep `VITE_LOGIN_DOMAIN=paydesk.example` for the internal aliases unless you deliberately change it in both local and Vercel settings. Set the three password variables to the desired initial passwords. Never add `VITE_` to the service key or password variable names.
+4. Run `npm install` if needed, then `npm run setup:users` locally. This calls the Supabase Admin API to create the three confirmed Auth users and their matching `public.profiles` roles. Teacher and Student are assigned to Main Branch. **Do not insert directly into `auth.users` with SQL.** Existing matching accounts are left unchanged, including their passwords.
+5. In Supabase Dashboard, confirm Authentication → Users shows three users. Run `supabase/verify-users.sql` in SQL Editor; it should return Principal, Teacher, Student with `confirmed = true`. If provisioning fails after an Auth user is created, inspect that identity and profile before retrying.
+6. Remove `SUPABASE_SERVICE_ROLE_KEY` and the three password variables from `.env.local` after provisioning. Disable public sign-ups in Supabase Authentication → Sign In / Providers. Restart `npm run dev`, then test the three usernames on the sign-in form. With no deliverable email, password reset must be performed by an administrator.
+7. Run `npm test` and `npm run build`. For Vercel, set **only** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_LOGIN_DOMAIN`, and `VITE_DEMO_MODE=false` in Production environment variables, then redeploy. `.env.local` does not update Vercel. Do not put the service_role key or passwords in Vercel browser variables.
 
 Example runtime env (after provisioning):
 
