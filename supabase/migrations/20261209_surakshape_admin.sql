@@ -1,4 +1,4 @@
--- Apply to existing Checkslip/PayDesk projects after 20261130_role_permissions.sql.
+-- Apply to existing Surakshape/PayDesk projects after 20261130_role_permissions.sql.
 -- The service role remains confined to the Edge Function; browser users never receive it.
 begin;
 alter table public.profiles drop constraint if exists profiles_role_check;

@@ -11,8 +11,8 @@ const profiles=Object.entries(ids).map(([role,id])=>({id,role,display_name:role[
 const sample=()=>({branches:[{id:branchId,name:'Main Branch',mobile:'',bank:'Demo Bank',account_last4:'1234',upi:'demo@example',commission_bps:300,active:true}],entries:Array.from({length:18},(_,i)=>({id:`demo-${i}`,branch_id:branchId,student_id:i%3===0?ids.student:null,kind:i%4===3?'payout':'payin',amount_paise:(i%4===3?8000:12000+i*500)*100,commission_bps:i%4===3?300:0,reference:`DEMO-${1000+i}`,payer_name:i%3===0?'Student':'Sample payer',vpa:'',remark:'Sample record',status:'recorded',entry_at:new Date(Date.now()-i*86400000).toISOString(),created_by:ids.principal})),audit:[]});
 const read=()=>JSON.parse(localStorage.getItem('paydesk-data-v1')||'null')||sample();
 const write=d=>localStorage.setItem('paydesk-data-v1',JSON.stringify(d));
-const demoUsers=()=>JSON.parse(localStorage.getItem('checkslip-demo-users')||'null')||Object.entries(ids).map(([role,id])=>({...profiles.find(p=>p.id===id),username:role,password:'demo-'+role,active:true}));
-const saveDemoUsers=users=>localStorage.setItem('checkslip-demo-users',JSON.stringify(users));
+const demoUsers=()=>JSON.parse(localStorage.getItem('surakshape-demo-users')||localStorage.getItem('checkslip-demo-users')||'null')||Object.entries(ids).map(([role,id])=>({...profiles.find(p=>p.id===id),username:role,password:'demo-'+role,active:true}));
+const saveDemoUsers=users=>localStorage.setItem('surakshape-demo-users',JSON.stringify(users));
 const session=()=>demoUsers().find(p=>p.id===sessionStorage.getItem('paydesk-session')&&p.active)||null;
 const unwrap=({data,error})=>{if(error)throw Error(error.message);return data;};
 const rpc=async(n,p={})=>unwrap(await need().rpc(n,p));

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { X, Wallet, RefreshCw, ChevronLeft, ChevronRight, ArrowDownLeft, ArrowUpRight, CheckCircle2, AlertCircle } from 'lucide-react';
-export function Brand() { return <div className="brand"><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span>Checkslip<span className="brand-sub"> FINANCE</span></span></div>; }
+export function Brand() { return <div className="brand"><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span>Surakshape<span className="brand-sub"> FINANCE</span></span></div>; }
 export function Button({ icon: Icon, children, variant = 'secondary', ...props }) { return <button type="button" className={variant} {...props}>{Icon && <Icon size={16} aria-hidden="true"/>}{children}</button>; }
 export function IconButton({ icon: Icon, label, ...props }) { return <button type="button" className="icon-btn" aria-label={label} title={label} {...props}><Icon size={17} aria-hidden="true"/></button>; }
 export function Modal({ title, onClose, children, busy = false }) {
