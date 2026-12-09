@@ -118,3 +118,6 @@ textarea {resize:vertical}
 .mobile-brand {display:none}.password {position:relative;display:flex}.password input {padding-right:48px}.password button {position:absolute;top:2px;right:2px}
 .full {width:100%;min-height:44px}.login-security {display:flex;align-items:center;gap:var(--s2);font-size:12px;color:var(--muted)}
 .startup {min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:var(--s4);color:var(--muted)}.startup-error {position:fixed;top:var(--s2);left:var(--s2);right:var(--s2);z-index:30}
+.users-panel {overflow:hidden}.users-panel .panel-head {align-items:flex-start;gap:var(--s3);flex-wrap:wrap}.users-panel .panel-head p {max-width:650px}
+.user-search {padding:var(--s3) var(--s5);max-width:420px}.user-search label {display:grid;gap:var(--s2)}
+.user-hint {font-size:12px;margin-top:var(--s3)}.user-notice {margin:var(--s3) var(--s5);color:var(--positive);font-size:13px}
